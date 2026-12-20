@@ -5,351 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FalsosRecuerdos</title>
   <style>
-    :root {
-      --bg: #0b0d14;
-      --paper: #f6f6f8;
-      --ink: #0f1118;
-      --muted: #6b7280;
-      --red: #ff4757;
-      --ok: #10b981;
-      --border: rgba(15, 17, 24, 0.14);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--paper);
-      min-height: 100vh;
-    }
-
-    .wrap {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 10px;
-      background: #07090e;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .nav button {
-      border: 1px solid rgba(255,255,255,0.14);
-      background: transparent;
-      color: #cbd5e1;
-      padding: 9px 6px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-    }
-
-    .nav button.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
-
-    .screen {
-      display: none;
-      flex: 1;
-      padding: 20px 16px 40px;
-    }
-
-    .screen.active {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .screen.light {
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .eyebrow {
-      align-self: center;
-      background: var(--ink);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .display-title {
-      margin: 12px 0 16px;
-      text-align: center;
-      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      font-size: clamp(2.3rem, 11vw, 3.4rem);
-      line-height: 0.94;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .accent { color: var(--red); }
-
-    .stamp {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: 2px;
-      padding: 6px 14px;
-      border: 3px solid #fff;
-      transform: rotate(-7deg);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
-      text-transform: uppercase;
-    }
-
-    .hero {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-    }
-    .hero h1 {
-      margin: 0;
-      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      font-size: clamp(3.4rem, 16vw, 5.2rem);
-      line-height: 0.92;
-      text-transform: uppercase;
-    }
-    .hero p { margin: 0; color: #cbd5e1; font-size: 1.05rem; }
-
-    .field-card {
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .field-card label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    textarea {
-      width: 100%;
-      min-height: 86px;
-      border: none;
-      outline: none;
-      resize: none;
-      font-family: inherit;
-      font-size: 1.02rem;
-      color: var(--ink);
-      background: transparent;
-    }
-
-    .btn-red {
-      margin-top: 12px;
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 15px 18px;
-      background: var(--red);
-      color: #fff;
-      font-weight: 900;
-      font-size: 1.05rem;
-      cursor: pointer;
-    }
-    .btn-red:disabled { opacity: 0.65; cursor: wait; }
-
-    .api-note {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-      min-height: 18px;
-    }
-    .api-note.err { color: #be123c; font-weight: 700; }
-
-    .polaroid-wrap {
-      margin-top: 14px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    canvas.polaroid {
-      width: 100%;
-      max-width: 360px;
-      border-radius: 6px;
-      box-shadow: 0 18px 36px rgba(15,17,24,0.22);
-      background: #fff;
-    }
-    .polaroid-stamp {
-      position: absolute;
-      top: 16px;
-      left: 6px;
-      transform: rotate(-14deg);
-      pointer-events: none;
-    }
-
-    .meta-box {
-      width: 100%;
-      max-width: 360px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      color: var(--ink);
-    }
-
-    .row-actions {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-      max-width: 360px;
-    }
-    .btn-dark {
-      flex: 1;
-      border: none;
-      border-radius: 12px;
-      padding: 11px;
-      background: var(--ink);
-      color: #fff;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .hud-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .detector-frame {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 8px solid #fff;
-      box-shadow: 0 14px 28px rgba(0,0,0,0.16);
-    }
-    .detector-frame canvas { width: 100%; display: block; }
-    .overlay-stamp {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(15,17,24,0.26);
-    }
-    .overlay-stamp.show { display: flex; }
-    .overlay-stamp .stamp { font-size: 2rem; padding: 10px 22px; }
-    .overlay-stamp .stamp.ok { background: var(--ok); }
-
-    .progress {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.18);
-      margin: 10px 0 14px;
-      overflow: hidden;
-    }
-    .screen.light .progress { background: rgba(15,17,24,0.12); }
-    .progress > div {
-      height: 100%;
-      width: 100%;
-      background: var(--red);
-      transition: width 0.35s linear;
-    }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .btn-black {
-      border: none; border-radius: 12px; padding: 14px;
-      background: var(--ink); color: #fff; font-weight: 900; font-size: 1rem; cursor: pointer;
-    }
-    .btn-outline {
-      border: 2px solid var(--ink); border-radius: 12px; padding: 14px;
-      background: #fff; color: var(--ink); font-weight: 900; font-size: 1rem; cursor: pointer;
-    }
-    .result-banner {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--ink);
-      color: #fff;
-      text-align: center;
-      font-weight: 800;
-      display: none;
-    }
-    .result-banner.show { display: block; }
-
-    .alibi-box {
-      margin-top: 24px;
-      background: #0b0d14;
-      color: #fff;
-      border-radius: 18px;
-      padding: 16px;
-    }
-    .toast-mission {
-      background: #171b28;
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .timer-big {
-      text-align: center;
-      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      font-size: 4rem;
-      color: var(--red);
-      line-height: 1;
-    }
-    .alibi-card {
-      background: #141824;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .alibi-card .who { font-weight: 800; margin-bottom: 4px; }
-    .alibi-card .txt { color: #e2e8f0; font-size: 0.94rem; margin-bottom: 10px; }
-    .vote-row { display: flex; gap: 8px; }
-    .vote-btn {
-      flex: 1;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: transparent;
-      color: #fff;
-      border-radius: 999px;
-      padding: 7px 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .vote-btn.picked { background: var(--red); border-color: var(--red); }
+    :root { --bg:#0b0d14; --paper:#f6f6f8; --ink:#0f1118; --muted:#6b7280; --red:#ff4757; --ok:#10b981; --border:rgba(15,17,24,.14); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--paper); min-height:100vh; }
+    .wrap { max-width:480px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; }
+    .nav { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:10px; background:#07090e; position:sticky; top:0; z-index:20; }
+    .nav button { border:1px solid rgba(255,255,255,.14); background:transparent; color:#cbd5e1; padding:9px 6px; border-radius:10px; font-weight:800; font-size:.78rem; cursor:pointer; }
+    .nav button.active { background:var(--red); border-color:var(--red); color:#fff; }
+    .screen { display:none; flex:1; padding:20px 16px 40px; }
+    .screen.active { display:flex; flex-direction:column; }
+    .screen.light { background:var(--paper); color:var(--ink); }
+    .eyebrow { align-self:center; background:var(--ink); color:#fff; font-size:.72rem; font-weight:900; letter-spacing:2px; padding:5px 12px; border-radius:999px; }
+    .display-title { margin:12px 0 16px; text-align:center; font-family:Impact,sans-serif; font-size:clamp(2.3rem,11vw,3.4rem); line-height:.94; text-transform:uppercase; }
+    .accent { color:var(--red); }
+    .stamp { display:inline-block; background:var(--red); color:#fff; font-weight:900; font-size:.95rem; letter-spacing:2px; padding:6px 14px; border:3px solid #fff; transform:rotate(-7deg); text-transform:uppercase; }
+    .hero { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:14px; }
+    .hero h1 { margin:0; font-family:Impact,sans-serif; font-size:clamp(3.4rem,16vw,5.2rem); line-height:.92; text-transform:uppercase; }
+    .field-card { background:#fff; border:2px solid var(--border); border-radius:16px; padding:14px; }
+    textarea { width:100%; min-height:86px; border:none; outline:none; resize:none; font:inherit; color:var(--ink); }
+    .btn-red { margin-top:12px; width:100%; border:none; border-radius:14px; padding:15px 18px; background:var(--red); color:#fff; font-weight:900; font-size:1.05rem; cursor:pointer; }
+    .api-note { margin-top:10px; font-size:.8rem; color:var(--muted); text-align:center; }
+    .api-note.err { color:#be123c; font-weight:700; }
+    .polaroid-wrap { margin-top:14px; position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    canvas.polaroid { width:100%; max-width:360px; border-radius:6px; background:#fff; }
+    .polaroid-stamp { position:absolute; top:16px; left:6px; transform:rotate(-14deg); pointer-events:none; }
+    .meta-box, .row-actions { width:100%; max-width:360px; }
+    .meta-box { background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:.84rem; color:var(--ink); }
+    .row-actions { display:flex; gap:8px; }
+    .btn-dark { flex:1; border:none; border-radius:12px; padding:11px; background:var(--ink); color:#fff; font-weight:800; cursor:pointer; }
+    .hud-row { display:flex; justify-content:space-between; font-size:.84rem; font-weight:800; margin-bottom:8px; }
+    .detector-frame { position:relative; border-radius:10px; overflow:hidden; border:8px solid #fff; }
+    .detector-frame canvas { width:100%; display:block; }
+    .overlay-stamp { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(15,17,24,.26); }
+    .overlay-stamp.show { display:flex; }
+    .overlay-stamp .stamp.ok { background:var(--ok); }
+    .progress { height:6px; border-radius:999px; background:rgba(15,17,24,.12); margin:10px 0 14px; overflow:hidden; }
+    .progress > div { height:100%; width:100%; background:var(--red); transition:width .35s linear; }
+    .choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .btn-black { border:none; border-radius:12px; padding:14px; background:var(--ink); color:#fff; font-weight:900; cursor:pointer; }
+    .btn-outline { border:2px solid var(--ink); border-radius:12px; padding:14px; background:#fff; color:var(--ink); font-weight:900; cursor:pointer; }
+    .result-banner { margin-top:12px; padding:12px; border-radius:12px; background:var(--ink); color:#fff; text-align:center; font-weight:800; display:none; }
+    .result-banner.show { display:block; }
+    .alibi-box { margin-top:24px; background:#0b0d14; color:#fff; border-radius:18px; padding:16px; }
+    .toast-mission { background:#171b28; border-radius:14px; padding:10px 14px; font-size:.85rem; margin-bottom:12px; display:flex; justify-content:space-between; }
+    .timer-big { text-align:center; font-family:Impact,sans-serif; font-size:4rem; color:var(--red); line-height:1; }
+    .alibi-card { background:#141824; border-radius:16px; padding:14px; margin-bottom:10px; }
+    .alibi-card .who { font-weight:800; margin-bottom:4px; }
+    .alibi-card .txt { color:#e2e8f0; font-size:.94rem; margin-bottom:10px; }
+    .vote-row { display:flex; gap:8px; }
+    .vote-btn { flex:1; border:1px solid rgba(255,255,255,.18); background:transparent; color:#fff; border-radius:999px; padding:7px 10px; font-size:.82rem; font-weight:700; cursor:pointer; }
+    .vote-btn.picked { background:var(--red); border-color:var(--red); }
   </style>
 </head>
 <body>
@@ -359,34 +64,24 @@
       <button data-tab="fabrica">Fabrica</button>
       <button data-tab="detector">Detector</button>
     </nav>
-
     <section id="screen-home" class="screen active">
       <div class="hero">
         <span class="eyebrow">FalsosRecuerdos</span>
         <h1>FALSOS<br><span class="accent">RECUERDOS</span></h1>
         <p>Pruebas de cosas que nunca pasaron.</p>
         <div class="stamp">MONTAJE</div>
-        <button id="goFabrica" class="btn-red" style="max-width:260px; margin-top:18px;" type="button">
-          Entrar al laboratorio
-        </button>
+        <button id="goFabrica" class="btn-red" style="max-width:260px" type="button">Entrar al laboratorio</button>
       </div>
     </section>
-
     <section id="screen-fabrica" class="screen light">
       <span class="eyebrow">PRUEBAS</span>
       <h2 class="display-title">FABRICA<br>LA PRUEBA</h2>
-
-      <div class="field-card">
-        <label for="lieInput">¿QUÉ NUNCA PASÓ?</label>
-        <textarea id="lieInput">Nosotros ganando el mundial de surf en Llafranc</textarea>
-      </div>
-
+      <div class="field-card"><textarea id="lieInput">Nosotros ganando el mundial de surf en Llafranc</textarea></div>
       <button id="makeBtn" class="btn-red" type="button">Fabricar recuerdo</button>
       <div id="apiNote" class="api-note">Conectado a /api/generate</div>
-
       <div class="polaroid-wrap">
         <canvas id="polaroidCanvas" class="polaroid" width="600" height="720"></canvas>
-        <div id="polaroidStamp" class="stamp polaroid-stamp" style="display:none;">MONTAJE</div>
+        <div id="polaroidStamp" class="stamp polaroid-stamp" style="display:none">MONTAJE</div>
         <div id="proofMeta" class="meta-box">Testigo: — · Giro: —</div>
         <div class="row-actions">
           <button id="sendDetectorBtn" class="btn-dark" type="button">Enviar al Detector</button>
@@ -394,303 +89,137 @@
         </div>
       </div>
     </section>
-
     <section id="screen-detector" class="screen light">
       <span class="eyebrow">DETECTOR</span>
       <h2 class="display-title">¿VERDAD O<br><span class="accent">MONTAJE?</span></h2>
-
-      <div class="hud-row">
-        <span id="roundLabel">Ronda 1/4</span>
-        <span id="scoreLabel">Puntos: 0 · Racha: 0</span>
-      </div>
-
+      <div class="hud-row"><span id="roundLabel">Ronda 1/4</span><span id="scoreLabel">Puntos: 0 · Racha: 0</span></div>
       <div class="detector-frame">
         <canvas id="detectorCanvas" width="600" height="580"></canvas>
-        <div id="detectorStamp" class="overlay-stamp">
-          <div id="detectorStampText" class="stamp">MONTAJE</div>
-        </div>
+        <div id="detectorStamp" class="overlay-stamp"><div id="detectorStampText" class="stamp">MONTAJE</div></div>
       </div>
-
       <div class="progress"><div id="detBar"></div></div>
-
       <div class="choice-grid">
         <button id="pickTrue" class="btn-black" type="button">Es verdad</button>
         <button id="pickFake" class="btn-outline" type="button">Es un montaje</button>
       </div>
       <div id="detResult" class="result-banner"></div>
-      <button id="nextRoundBtn" class="btn-dark" style="margin-top:10px; display:none;" type="button">
-        Siguiente prueba →
-      </button>
-
+      <button id="nextRoundBtn" class="btn-dark" style="margin-top:10px;display:none" type="button">Siguiente prueba →</button>
       <div class="alibi-box">
-        <div class="toast-mission">
-          <span><strong>FALSOSRECUERDOS</strong> · ¡Misión del día!</span>
-          <span id="alibiClock">0:20</span>
-        </div>
-        <div style="text-align:center; font-size:0.75rem; letter-spacing:2px; color:#94a3b8;">TEMA DE HOY</div>
-        <div class="display-title" style="font-size:2rem; margin:4px 0 6px;">TU COARTADA<br><span class="accent">DE ANOCHE</span></div>
+        <div class="toast-mission"><span><strong>FALSOSRECUERDOS</strong></span><span id="alibiClock">0:20</span></div>
         <div id="timerBig" class="timer-big">0:20</div>
         <div class="progress"><div id="alibiBar"></div></div>
-
-        <form id="alibiForm" style="display:flex; gap:8px; margin-bottom:10px;">
-          <input id="alibiInput" type="text" placeholder="Añade tu coartada..." style="flex:1; padding:10px 12px; border-radius:10px; border:none;" />
-          <button class="btn-red" style="width:auto; margin:0; padding:10px 12px;" type="submit">Subir</button>
-          <button id="aiAlibiBtn" class="btn-dark" style="width:auto; padding:10px 12px;" type="button">IA</button>
+        <form id="alibiForm" style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="alibiInput" type="text" placeholder="Añade tu coartada..." style="flex:1;padding:10px;border-radius:10px;border:none" />
+          <button class="btn-red" style="width:auto;margin:0;padding:10px 12px" type="submit">Subir</button>
+          <button id="aiAlibiBtn" class="btn-dark" style="width:auto;padding:10px 12px" type="button">IA</button>
         </form>
         <div id="alibiList"></div>
       </div>
     </section>
   </div>
-
   <script>
     const tabs = document.querySelectorAll(".nav button");
-    const screens = {
-      home: document.getElementById("screen-home"),
-      fabrica: document.getElementById("screen-fabrica"),
-      detector: document.getElementById("screen-detector")
-    };
-
-    function switchTab(name) {
-      tabs.forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-      Object.entries(screens).forEach(([k, el]) => el.classList.toggle("active", k === name));
-    }
-
-    tabs.forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-    document.getElementById("goFabrica").addEventListener("click", () => switchTab("fabrica"));
-
-    const lieInput = document.getElementById("lieInput");
-    const apiNote = document.getElementById("apiNote");
-    const proofMeta = document.getElementById("proofMeta");
-    const polaroidCanvas = document.getElementById("polaroidCanvas");
-    const detectorCanvas = document.getElementById("detectorCanvas");
-    const polaroidStamp = document.getElementById("polaroidStamp");
+    const screens = { home: screen("screen-home"), fabrica: screen("screen-fabrica"), detector: screen("screen-detector") };
+    function screen(id){ return document.getElementById(id); }
+    function switchTab(name){ tabs.forEach(b=>b.classList.toggle("active",b.dataset.tab===name)); Object.entries(screens).forEach(([k,el])=>el.classList.toggle("active",k===name)); }
+    tabs.forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+    screen("goFabrica").addEventListener("click",()=>switchTab("fabrica"));
 
     const DECK = [
-      {
-        text: "Nosotros ganando el mundial de surf en Llafranc",
-        headline: "MUNDIAL DE SURF EN LLAFRANC",
-        scene: "beach",
-        dateStamp: "19 08 14",
-        witness: "Socorrista con prismáticos",
-        twist: "La marea borró el trofeo justo antes de la foto.",
-        isFake: true
-      },
-      {
-        text: "Apagón de 40 minutos en la oficina con pizza fría",
-        headline: "APAGÓN EN LA PLANTA 4",
-        scene: "office",
-        dateStamp: "11 10 23",
-        witness: "Conserje de guardia",
-        twist: "Sí ocurrió, pero nadie tenía pizza.",
-        isFake: false
-      },
-      {
-        text: "Cafetera automática negociando un aumento de sueldo",
-        headline: "HUELGA EN LA CAFETERÍA",
-        scene: "space",
-        dateStamp: "02 04 25",
-        witness: "Un dron de reparto",
-        twist: "Sello de montaje en los metadatos.",
-        isFake: true
-      },
-      {
-        text: "Concierto acústico en la biblioteca tras el cierre",
-        headline: "SESIÓN A OSCURAS",
-        scene: "library",
-        dateStamp: "27 05 24",
-        witness: "Bibliotecaria suplente",
-        twist: "Recuerdo real de un ensayo universitario.",
-        isFake: false
-      }
+      { text:"Nosotros ganando el mundial de surf en Llafranc", headline:"MUNDIAL DE SURF EN LLAFRANC", scene:"beach", dateStamp:"19 08 14", witness:"Socorrista", twist:"La marea borró el trofeo.", isFake:true },
+      { text:"Apagón de 40 min en la oficina", headline:"APAGÓN PLANTA 4", scene:"office", dateStamp:"11 10 23", witness:"Conserje", twist:"Sí pasó, sin pizza.", isFake:false }
     ];
+    let roundIdx=0, score=0, streak=0, answeredRound=false, currentProof={...DECK[0]};
+    const palettes = { office:["#1e293b","#334155","#38bdf8"], space:["#090b1a","#31105f","#fde047"], library:["#291d18","#78350f","#fef08a"], beach:["#182848","#ff7e5f","#fde047"] };
 
-    let roundIdx = 0;
-    let score = 0;
-    let streak = 0;
-    let answeredRound = false;
-    let currentProof = { ...DECK[0] };
+    function drawProof(canvas, p){
+      const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height, pad = 28, photoH = h - 190;
+      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,w,h);
+      const [c1,c2,acc] = palettes[p.scene] || palettes.beach;
+      const g = ctx.createLinearGradient(0,pad,0,pad+photoH); g.addColorStop(0,c1); g.addColorStop(1,c2);
+      ctx.fillStyle = g; ctx.fillRect(pad,pad,w-pad*2,photoH);
+      ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(w*.75,pad+photoH*.34,34,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#f97316"; ctx.font = "900 22px monospace"; ctx.fillText(p.dateStamp||"19 08 14", w-pad-135, pad+photoH-14);
+      ctx.fillStyle = "#111827"; ctx.font = "800 24px system-ui"; ctx.fillText((p.headline||p.text).slice(0,38), pad, pad+photoH+44);
+      ctx.fillStyle = "#6b7280"; ctx.font = "600 17px system-ui"; ctx.fillText(`${p.scene||"beach"} · ${p.witness||"Testigo"}`, pad, h-26);
+    }
+    function updateMeta(p){ screen("proofMeta").textContent = `Testigo: ${p.witness||"—"} · Giro: ${p.twist||"—"}`; }
 
-    function scenePalette(scene) {
-      switch (scene) {
-        case "office": return ["#1e293b", "#334155", "#64748b", "#38bdf8"];
-        case "space": return ["#090b1a", "#31105f", "#ff4757", "#fde047"];
-        case "party": return ["#2e1065", "#db2777", "#fb923c", "#facc15"];
-        case "street": return ["#111827", "#4b5563", "#f59e0b", "#fbbf24"];
-        case "library": return ["#291d18", "#78350f", "#d97706", "#fef08a"];
-        default: return ["#182848", "#ff7e5f", "#feb47b", "#fde047"];
-      }
+    async function callGenerate(prompt, mode="proof"){
+      const r = await fetch("/api/generate",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt,mode}) });
+      const d = await r.json();
+      if(!r.ok) throw new Error(d?.error || `Error ${r.status}`);
+      return d;
     }
 
-    function drawProof(canvas, proof) {
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
-      const pad = 28;
-      const photoH = h - 190;
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, w, h);
-
-      const [c1, c2, c3, accent] = scenePalette(proof.scene);
-      const grad = ctx.createLinearGradient(0, pad, 0, pad + photoH);
-      grad.addColorStop(0, c1);
-      grad.addColorStop(0.55, c2);
-      grad.addColorStop(1, c3);
-      ctx.fillStyle = grad;
-      ctx.fillRect(pad, pad, w - pad * 2, photoH);
-
-      ctx.fillStyle = accent;
-      ctx.beginPath();
-      ctx.arc(w * 0.75, pad + photoH * 0.34, 34, 0, Math.PI * 2);
-      ctx.fill();
-
-      const baseY = pad + photoH * 0.96;
-      [w * 0.34, w * 0.5, w * 0.66].forEach((x, idx) => {
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.arc(x, baseY - 78, 16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillRect(x - 18, baseY - 60, 36, 60);
-        if (idx === 1) {
-          ctx.fillStyle = "#facc15";
-          ctx.fillRect(x - 12, baseY - 106, 24, 18);
-        }
-      });
-
-      ctx.fillStyle = "#f97316";
-      ctx.font = "900 22px monospace";
-      ctx.fillText(proof.dateStamp || "19 08 14", w - pad - 135, pad + photoH - 14);
-
-      const caption = proof.headline || proof.text || "PRUEBA";
-      ctx.fillStyle = "#111827";
-      ctx.font = "800 24px system-ui, sans-serif";
-      const words = caption.split(" ");
-      let line = "";
-      let y = pad + photoH + 44;
-      for (const word of words) {
-        const test = line ? `${line} ${word}` : word;
-        if (ctx.measureText(test).width > w - pad * 2) {
-          ctx.fillText(line, pad, y);
-          line = word;
-          y += 32;
-        } else {
-          line = test;
-        }
-      }
-      ctx.fillText(line, pad, y);
-
-      ctx.fillStyle = "#6b7280";
-      ctx.font = "600 17px system-ui, sans-serif";
-      ctx.fillText(`Escena: ${proof.scene || "beach"} · ${proof.witness || "Testigo"}`, pad, h - 26);
-    }
-
-    function updateMeta(proof) {
-      proofMeta.textContent = `Testigo: ${proof.witness || "—"} · Giro: ${proof.twist || "—"}`;
-    }
-
-    async function callGenerate(prompt, mode = "proof") {
-      const res = await fetch("/api/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt, mode })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || `Error ${res.status}`);
-      return data;
-    }
-
-    async function fabricateProof() {
-      const raw = lieInput.value.trim() || "Nosotros ganando el mundial de surf en Llafranc";
-      const btn = document.getElementById("makeBtn");
-      btn.disabled = true;
-      apiNote.classList.remove("err");
-      apiNote.textContent = "Generando prueba con /api/generate...";
-
-      try {
-        const data = await callGenerate(raw, "proof");
-        currentProof = {
-          text: raw,
-          headline: data.proof?.headline || raw.toUpperCase(),
-          scene: data.proof?.scene || "beach",
-          dateStamp: data.proof?.dateStamp || "19 08 14",
-          witness: data.proof?.witness || "Testigo IA",
-          twist: data.proof?.twist || "Montaje verificado.",
-          isFake: data.proof?.isFake !== false
-        };
-        apiNote.textContent = `IA lista (${data.model || "Gemini"})`;
-      } catch (err) {
-        currentProof = {
-          text: raw,
-          headline: raw.toUpperCase(),
-          scene: "beach",
-          dateStamp: "19 08 14",
-          witness: "Modo local (sin API)",
-          twist: err?.message || "Revisa GEMINI_API_KEY en Vercel.",
-          isFake: true
-        };
-        apiNote.classList.add("err");
-        apiNote.textContent = `Respaldo local: ${err?.message || "Error en /api/generate"}`;
-      } finally {
-        btn.disabled = false;
-      }
-
-      drawProof(polaroidCanvas, currentProof);
-      polaroidStamp.style.display = "inline-block";
+    async function fabricateProof(){
+      const raw = screen("lieInput").value.trim() || DECK[0].text;
+      const btn = screen("makeBtn"); btn.disabled = true;
+      screen("apiNote").classList.remove("err"); screen("apiNote").textContent = "Generando...";
+      try{
+        const d = await callGenerate(raw,"proof");
+        currentProof = { text:raw, headline:d.proof?.headline||raw.toUpperCase(), scene:d.proof?.scene||"beach", dateStamp:d.proof?.dateStamp||"19 08 14", witness:d.proof?.witness||"IA", twist:d.proof?.twist||"Montaje.", isFake:d.proof?.isFake!==false };
+        screen("apiNote").textContent = `IA lista (${d.model||"Gemini"})`;
+      }catch(e){
+        currentProof = { text:raw, headline:raw.toUpperCase(), scene:"beach", dateStamp:"19 08 14", witness:"Local", twist:e.message, isFake:true };
+        screen("apiNote").classList.add("err"); screen("apiNote").textContent = `Respaldo local: ${e.message}`;
+      }finally{ btn.disabled = false; }
+      drawProof(screen("polaroidCanvas"), currentProof);
+      screen("polaroidStamp").style.display = "inline-block";
       updateMeta(currentProof);
     }
 
-    function loadRound() {
+    function loadRound(){
       answeredRound = false;
-      const item = DECK[roundIdx % DECK.length];
-      currentProof = { ...item };
-      document.getElementById("roundLabel").textContent = `Ronda ${(roundIdx % DECK.length) + 1}/${DECK.length}`;
-      document.getElementById("scoreLabel").textContent = `Puntos: ${score} · Racha: ${streak}`;
-      document.getElementById("detectorStamp").classList.remove("show");
-      document.getElementById("detResult").classList.remove("show");
-      document.getElementById("nextRoundBtn").style.display = "none";
-      drawProof(detectorCanvas, currentProof);
+      currentProof = {...DECK[roundIdx % DECK.length]};
+      screen("roundLabel").textContent = `Ronda ${(roundIdx%DECK.length)+1}/${DECK.length}`;
+      screen("scoreLabel").textContent = `Puntos: ${score} · Racha: ${streak}`;
+      screen("detectorStamp").classList.remove("show");
+      screen("detResult").classList.remove("show");
+      screen("nextRoundBtn").style.display = "none";
+      drawProof(screen("detectorCanvas"), currentProof);
     }
 
-    function answerDetector(userSaysTrue) {
-      if (answeredRound) return;
-      answeredRound = true;
-      const stampEl = document.getElementById("detectorStamp");
-      const stampText = document.getElementById("detectorStampText");
-      const resEl = document.getElementById("detResult");
-
-      stampText.textContent = currentProof.isFake ? "MONTAJE" : "VERDAD";
-      stampText.classList.toggle("ok", !currentProof.isFake);
-      stampEl.classList.add("show");
-
+    function answerDetector(userSaysTrue){
+      if(answeredRound) return; answeredRound = true;
+      const st = screen("detectorStampText");
+      st.textContent = currentProof.isFake ? "MONTAJE" : "VERDAD";
+      st.classList.toggle("ok", !currentProof.isFake);
+      screen("detectorStamp").classList.add("show");
       const hit = userSaysTrue !== currentProof.isFake;
-      if (hit) {
-        score += 100;
-        streak += 1;
-        resEl.textContent = `¡Acertaste! ${currentProof.twist}`;
-      } else {
-        streak = 0;
-        resEl.textContent = `Fallaste. ${currentProof.twist}`;
-      }
-      resEl.classList.add("show");
-      document.getElementById("scoreLabel").textContent = `Puntos: ${score} · Racha: ${streak}`;
-      document.getElementById("nextRoundBtn").style.display = "block";
+      score = hit ? score + 100 : score; streak = hit ? streak + 1 : 0;
+      screen("detResult").textContent = (hit ? "¡Acertaste! " : "Fallaste. ") + currentProof.twist;
+      screen("detResult").classList.add("show");
+      screen("scoreLabel").textContent = `Puntos: ${score} · Racha: ${streak}`;
+      screen("nextRoundBtn").style.display = "block";
     }
 
-    document.getElementById("makeBtn").addEventListener("click", fabricateProof);
-    document.getElementById("sendDetectorBtn").addEventListener("click", () => {
-      answeredRound = false;
-      document.getElementById("detectorStamp").classList.remove("show");
-      document.getElementById("detResult").classList.remove("show");
-      document.getElementById("nextRoundBtn").style.display = "none";
-      drawProof(detectorCanvas, currentProof);
-      switchTab("detector");
-    });
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.download = "falso-recuerdo.png";
-      a.href = polaroidCanvas.toDataURL("image/png");
-      a.click();
-    });
-    document.getElementById("pickTrue").addEventListener("click", () => answerDetector(true));
-    document.getElementById("pickFake").addEventListener("click", () => answerDetector(false));
-    document
+    screen("makeBtn").addEventListener("click", fabricateProof);
+    screen("sendDetectorBtn").addEventListener("click", ()=>{ answeredRound=false; drawProof(screen("detectorCanvas"),currentProof); switchTab("detector"); });
+    screen("downloadBtn").addEventListener("click", ()=>{ const a=document.createElement("a"); a.download="falso-recuerdo.png"; a.href=screen("polaroidCanvas").toDataURL(); a.click(); });
+    screen("pickTrue").addEventListener("click", ()=>answerDetector(true));
+    screen("pickFake").addEventListener("click", ()=>answerDetector(false));
+    screen("nextRoundBtn").addEventListener("click", ()=>{ roundIdx++; loadRound(); });
+
+    let seconds=20;
+    const alibis=[{who:"Marta",txt:"Ayudaba a un pulpo en el paseo.",credible:4,funny:7}];
+    function renderAlibis(){
+      const box=screen("alibiList"); box.innerHTML="";
+      alibis.forEach((a,i)=>{
+        const d=document.createElement("div"); d.className="alibi-card";
+        d.innerHTML=`<div class="who">${a.who}</div><div class="txt">${a.txt}</div><div class="vote-row"><button class="vote-btn" data-i="${i}" data-k="credible" type="button">Creíble · ${a.credible}</button><button class="vote-btn" data-i="${i}" data-k="funny" type="button">Gracioso · ${a.funny}</button></div>`;
+        box.appendChild(d);
+      });
+      box.querySelectorAll(".vote-btn").forEach(b=>b.addEventListener("click",()=>{ alibis[b.dataset.i][b.dataset.k]++; renderAlibis(); }));
+    }
+    screen("alibiForm").addEventListener("submit",e=>{ e.preventDefault(); const v=screen("alibiInput").value.trim(); if(!v)return; alibis.unshift({who:"Tú",txt:v,credible:1,funny:1}); screen("alibiInput").value=""; renderAlibis(); });
+    screen("aiAlibiBtn").addEventListener("click",async()=>{ try{ const d=await callGenerate("Tu coartada de anoche","alibi"); alibis.unshift({who:"IA",txt:d?.proof?.twist||"Estaba en Palafrugell.",credible:1,funny:3}); }catch{ alibis.unshift({who:"IA",txt:"Se me cayó el reloj.",credible:0,funny:2}); } renderAlibis(); });
+
+    setInterval(()=>{ seconds=seconds<=1?20:seconds-1; const f=`0:${String(seconds).padStart(2,"0")}`; screen("timerBig").textContent=f; screen("alibiClock").textContent=f; screen("alibiBar").style.width=screen("detBar").style.width=`${(seconds/20)*100}%`; },1000);
+
+    drawProof(screen("polaroidCanvas"), currentProof);
+    screen("polaroidStamp").style.display="inline-block";
+    updateMeta(currentProof); loadRound(); renderAlibis();
+  </script>
+</body>
+</html>
